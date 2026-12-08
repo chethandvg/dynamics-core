@@ -6,6 +6,9 @@
 [![Proofs](https://github.com/chethandvg/dynamics-core/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/dynamics-core/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24038470.svg)](https://doi.org/10.5281/zenodo.24038470)
+[![crates.io](https://img.shields.io/crates/v/dynamics-core)](https://crates.io/crates/dynamics-core)
+[![PyPI](https://img.shields.io/pypi/v/dynamics-core)](https://pypi.org/project/dynamics-core/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/dynamics-core)](https://www.npmjs.com/package/@chethandvg/dynamics-core)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -41,7 +44,7 @@ The model is a linear leaky integrator: the state decays as e^(−Δt/τ) betwee
 
 ```toml
 [dependencies]
-dynamics-core = { git = "https://github.com/chethandvg/dynamics-core", tag = "v0.1.0" }
+dynamics-core = "0.1.1"
 ```
 
 ```rust
@@ -56,10 +59,10 @@ assert_eq!(pulses_to_fraction(0.9, 37.5, 75.0)?, 5);
 let t = spike_peak_time(15.0, 60.0)?;               // 24.141568686511505
 ```
 
-**Python** (builds the Rust core with maturin)
+**Python** (wheels for the usual Linux, macOS and Windows platforms, listed in [bindings/python](bindings/python))
 
 ```bash
-pip install "git+https://github.com/chethandvg/dynamics-core@v0.1.0#subdirectory=bindings/python"
+pip install dynamics-core
 ```
 
 ```python
@@ -74,10 +77,14 @@ dc.pulses_to_fraction(1, 600, 75)
 # ValueError: p must be a number strictly between 0 and 1, got 1
 ```
 
-**JavaScript / WebAssembly** (build steps in [bindings/wasm](bindings/wasm))
+**JavaScript / WebAssembly** (the browser build is shown; in Node, `require("@chethandvg/dynamics-core")` gives the same functions and needs no `init()`; more in [bindings/wasm](bindings/wasm))
+
+```bash
+npm install @chethandvg/dynamics-core
+```
 
 ```js
-import init, { summation_ratio, pulses_to_fraction } from "./pkg/web/dynamics_core_wasm.js";
+import init, { summation_ratio, pulses_to_fraction } from "@chethandvg/dynamics-core/web";
 
 await init();
 summation_ratio(600, 75);             // 1.0003355752008412

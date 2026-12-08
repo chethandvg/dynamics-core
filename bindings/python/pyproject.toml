@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "dynamics-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "Leaky integrators and periodic pulses, with Lean 4 proofs of when repeated pulses add up and when they are forgotten."
 readme = "README.md"
 license = "Apache-2.0"
